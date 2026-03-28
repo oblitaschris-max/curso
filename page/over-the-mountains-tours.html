@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Over the Mountains Tours — Tour guide experto en Machu Picchu, museos y sitios arqueológicos en Cusco, Perú. Expert guided tours through the Inca Empire.">
+<meta name="keywords" content="tour guide Machu Picchu, guía turístico Cusco, archaeological tour Peru, guía arqueológico, Sacsayhuamán, Qorikancha, Valle Sagrado">
+<title>Over the Mountains Tours — Cusco, Perú</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C4952A;
+    --gold-light: #E8B84B;
+    --terracota: #B5522A;
+    --tierra: #8B4513;
+    --cream: #F5EDD6;
+    --cream-dark: #EAD9B5;
+    --slate-green: #3D5A4C;
+    --slate-light: #5B7F6C;
+    --dark: #1A1208;
+    --dark-mid: #2C1F0E;
+    --white: #FDFAF3;
+    --text-body: #3A2C1A;
+    --blue-accent: #2A5C8B;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--white);
+    color: var(--text-body);
+    overflow-x: hidden;
+  }
+
+  /* ── LANG TOGGLE ── */
+  .lang-toggle {
+    position: fixed;
+    top: 1.2rem;
+    right: 5.5rem;
+    z-index: 1000;
+    display: flex;
+    gap: 0.25rem;
+    background: rgba(26,18,8,0.6);
+    border-radius: 20px;
+    padding: 0.2rem 0.5rem;
+    backdrop-filter: blur(8px);
+  }
+  .lang-btn {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.6);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    border-radius: 14px;
+    transition: all 0.2s;
+  }
+  .lang-btn.active {
+    background: var(--gold);
+    color: var(--dark);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 999;
+    padding: 1.2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.4s, box-shadow 0.4s;
+  }
+  nav.scrolled {
+    background: var(--dark);
+    box-shadow: 0 2px 30px rgba(0,0,0,0.4);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--cream);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    line-height: 1.2;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(245,237,214,0.8);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--dark) !important;
+    padding: 0.5rem 1.2rem !important;
+    border-radius: 4px;
+    font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: var(--gold-light); color: var(--dark) !important; }
+
+  /* Hamburger */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 0.3rem;
+    z-index: 1001;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--cream);
+    transition: all 0.3s;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--dark);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(160deg, rgba(26,18,8,0.72) 0%, rgba(61,90,76,0.55) 50%, rgba(26,18,8,0.85) 100%),
+      url('https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=1600&q=80') center/cover no-repeat;
+    transform: scale(1.05);
+    animation: heroZoom 20s ease-in-out infinite alternate;
+  }
+  @keyframes heroZoom {
+    from { transform: scale(1.05); }
+    to { transform: scale(1.12); }
+  }
+  .hero-content {
+    position: relative;
+    text-align: center;
+    padding: 2rem;
+    max-width: 900px;
+    animation: heroFadeIn 1.2s ease both;
+  }
+  @keyframes heroFadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--gold-light);
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 1px;
+    background: var(--gold-light);
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1.05;
+    margin-bottom: 1rem;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+  }
+  .hero-title .accent { color: var(--gold-light); font-style: italic; }
+  .hero-tagline {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: rgba(245,237,214,0.85);
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.02em;
+  }
+  .hero-cta {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 8px 30px rgba(196,149,42,0.4);
+  }
+  .hero-cta:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(196,149,42,0.5);
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(245,237,214,0.5);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .hero-scroll::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(245,237,214,0.5), transparent);
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 7rem 0; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--gold);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1.5px;
+    background: var(--gold);
+  }
+  h2.section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  h2.section-title .italic { font-style: italic; color: var(--terracota); }
+  .section-body {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #5A4A32;
+    max-width: 580px;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--cream); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-main {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    border-radius: 6px;
+    filter: sepia(0.1) contrast(1.05);
+    display: block;
+    background: url('https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=800&q=80') center/cover;
+  }
+  .about-img-accent {
+    position: absolute;
+    bottom: -2rem;
+    right: -2rem;
+    width: 55%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 5px solid var(--cream);
+    background: url('https://images.unsplash.com/photo-1591595441804-3de3c07fd8ef?w=600&q=80') center/cover;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  }
+  .about-badges {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2.5rem;
+  }
+  .badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--dark);
+    color: var(--cream);
+    padding: 0.5rem 1rem;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+  .badge .dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--dark); }
+  #services .section-label { color: var(--gold-light); }
+  #services h2.section-title { color: var(--cream); }
+  #services h2.section-title .italic { color: var(--gold-light); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .service-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(196,149,42,0.2);
+    border-radius: 8px;
+    padding: 2.5rem 2rem;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .service-card:hover {
+    background: rgba(196,149,42,0.08);
+    border-color: rgba(196,149,42,0.5);
+    transform: translateY(-4px);
+  }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+  .service-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--cream);
+    margin-bottom: 0.8rem;
+  }
+  .service-card p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: rgba(245,237,214,0.65);
+    margin-bottom: 1.5rem;
+  }
+  .service-link {
+    color: var(--gold-light);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: gap 0.2s;
+  }
+  .service-link:hover { gap: 0.7rem; }
+
+  /* ── WHY US ── */
+  #why { background: var(--slate-green); }
+  #why .section-label { color: var(--gold-light); }
+  #why h2.section-title { color: var(--cream); }
+  #why h2.section-title .italic { color: var(--gold-light); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+    margin-top: 3.5rem;
+  }
+  .why-item {
+    text-align: center;
+    padding: 2rem 1rem;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.3s;
+  }
+  .why-item:hover {
+    background: rgba(255,255,255,0.12);
+    transform: translateY(-3px);
+  }
+  .why-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+  .why-item h4 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+  }
+  .why-item p { font-size: 0.8rem; color: rgba(245,237,214,0.6); line-height: 1.5; }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--cream-dark); padding: 7rem 0; }
+  .gallery-intro { margin-bottom: 3rem; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(2, 260px);
+    gap: 0.75rem;
+  }
+  .gallery-item {
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+  .gallery-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26,18,8,0.6), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .gallery-item:hover::after { opacity: 1; }
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+    display: block;
+  }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gi-1 { grid-column: 1 / 6; grid-row: 1 / 2; }
+  .gi-2 { grid-column: 6 / 9; grid-row: 1 / 2; }
+  .gi-3 { grid-column: 9 / 13; grid-row: 1 / 3; }
+  .gi-4 { grid-column: 1 / 4; grid-row: 2 / 3; }
+  .gi-5 { grid-column: 4 / 9; grid-row: 2 / 3; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--white); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .testi-card {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 2rem;
+    position: relative;
+    border-bottom: 3px solid var(--gold);
+    transition: transform 0.3s;
+  }
+  .testi-card:hover { transform: translateY(-4px); }
+  .testi-card .quote-mark {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    color: var(--gold);
+    line-height: 0.5;
+    margin-bottom: 1rem;
+    display: block;
+    opacity: 0.4;
+  }
+  .testi-card p {
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--text-body);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+  .testi-footer { display: flex; align-items: center; gap: 0.8rem; }
+  .testi-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--slate-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cream);
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .testi-name { font-weight: 600; font-size: 0.9rem; color: var(--dark); }
+  .testi-origin { font-size: 0.78rem; color: #8A7055; }
+  .stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 0.2rem; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--dark-mid); }
+  #contact .section-label { color: var(--gold-light); }
+  #contact h2.section-title { color: var(--cream); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    margin-top: 3.5rem;
+    align-items: start;
+  }
+  .contact-info { }
+  .contact-item {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+    align-items: flex-start;
+  }
+  .contact-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(196,149,42,0.15);
+    border: 1px solid rgba(196,149,42,0.3);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .contact-item h4 { color: var(--gold-light); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.2rem; }
+  .contact-item p, .contact-item a { color: var(--cream); font-size: 0.95rem; text-decoration: none; line-height: 1.5; }
+  .contact-item a:hover { color: var(--gold-light); }
+  .pay-methods {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .pay-pill {
+    background: rgba(196,149,42,0.15);
+    border: 1px solid rgba(196,149,42,0.35);
+    color: var(--cream);
+    padding: 0.3rem 0.85rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+  .contact-form { }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block;
+    color: rgba(245,237,214,0.7);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(196,149,42,0.2);
+    border-radius: 6px;
+    padding: 0.85rem 1rem;
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group select option { background: var(--dark-mid); }
+  .form-group textarea { min-height: 110px; resize: vertical; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .btn-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--dark);
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: var(--font-body);
+  }
+  .btn-submit:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px rgba(196,149,42,0.35);
+  }
+  .map-embed {
+    margin-top: 3rem;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 220px;
+    border: 1px solid rgba(196,149,42,0.2);
+  }
+  .map-embed iframe { width: 100%; height: 100%; border: none; filter: grayscale(0.3) invert(0.8) hue-rotate(180deg); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(196,149,42,0.15);
+    padding: 4rem 0 2rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand-name {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--cream);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .footer-brand-name span { color: var(--gold); }
+  .footer-desc {
+    color: rgba(245,237,214,0.5);
+    font-size: 0.85rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .footer-social { display: flex; gap: 0.75rem; }
+  .social-btn {
+    width: 36px;
+    height: 36px;
+    background: rgba(196,149,42,0.12);
+    border: 1px solid rgba(196,149,42,0.25);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .social-btn:hover { background: var(--gold); transform: translateY(-2px); }
+  .footer-col h5 {
+    color: var(--gold-light);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 0.6rem; }
+  .footer-links a {
+    color: rgba(245,237,214,0.55);
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    border-top: 1px solid rgba(196,149,42,0.1);
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-bottom p { color: rgba(245,237,214,0.35); font-size: 0.8rem; }
+
+  /* ── WHATSAPP FLOAT ── */
+  .wa-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 9999;
+    width: 58px;
+    height: 58px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 6px 25px rgba(37,211,102,0.5);
+    transition: all 0.3s;
+    animation: waPop 2s ease 1s both;
+  }
+  @keyframes waPop {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .wa-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 35px rgba(37,211,102,0.6);
+  }
+  .wa-float svg { width: 28px; height: 28px; fill: white; }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .fade-up-delay-1 { transition-delay: 0.15s; }
+  .fade-up-delay-2 { transition-delay: 0.3s; }
+  .fade-up-delay-3 { transition-delay: 0.45s; }
+  .fade-up-delay-4 { transition-delay: 0.6s; }
+  .fade-up-delay-5 { transition-delay: 0.75s; }
+
+  /* ── MOBILE MENU ── */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--dark);
+    z-index: 998;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: var(--cream);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--gold-light); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .why-grid { grid-template-columns: repeat(3, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .lang-toggle { right: 4rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-img-main { aspect-ratio: 16/9; }
+    .about-img-accent { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto;
+    }
+    .gi-1, .gi-2, .gi-3, .gi-4, .gi-5 {
+      grid-column: auto;
+      grid-row: auto;
+      height: 200px;
+    }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+    section { padding: 5rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Over the <span>Mountains</span></a>
+  <ul class="nav-links">
+    <li><a href="#about" data-es="Nosotros" data-en="About">Nosotros</a></li>
+    <li><a href="#services" data-es="Servicios" data-en="Services">Servicios</a></li>
+    <li><a href="#gallery" data-es="Galería" data-en="Gallery">Galería</a></li>
+    <li><a href="#testimonials" data-es="Reseñas" data-en="Reviews">Reseñas</a></li>
+    <li><a href="#contact" class="nav-cta" data-es="Reservar" data-en="Book Now">Reservar</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">Nosotros</a>
+  <a href="#services" onclick="toggleMenu()">Servicios</a>
+  <a href="#gallery" onclick="toggleMenu()">Galería</a>
+  <a href="#testimonials" onclick="toggleMenu()">Reseñas</a>
+  <a href="#contact" onclick="toggleMenu()">Reservar</a>
+</div>
+
+<!-- LANG TOGGLE -->
+<div class="lang-toggle">
+  <button class="lang-btn active" onclick="setLang('es')">ES</button>
+  <button class="lang-btn" onclick="setLang('en')">EN</button>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow" data-es="Cusco, Perú · Tours Especializados" data-en="Cusco, Peru · Specialized Tours">Cusco, Perú · Tours Especializados</div>
+    <h1 class="hero-title">Over the <span class="accent">Mountains</span> Tours</h1>
+    <p class="hero-tagline" data-es="Descubre el alma del Imperio Inca" data-en="Discover the Soul of the Inca Empire">Descubre el alma del Imperio Inca</p>
+    <a href="#contact" class="hero-cta" data-es="Reserva tu Tour" data-en="Book Your Tour">Reserva tu Tour</a>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <div class="about-img-main" style="background:url('https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=800&q=80') center/cover"></div>
+        <div class="about-img-accent" style="background:url('https://images.unsplash.com/photo-1591595441804-3de3c07fd8ef?w=600&q=80') center/cover"></div>
+      </div>
+      <div>
+        <div class="section-label fade-up" data-es="Sobre Nosotros" data-en="About Us">Sobre Nosotros</div>
+        <h2 class="section-title fade-up">Guías con <span class="italic">pasión</span> por la historia andina</h2>
+        <p class="section-body fade-up" data-es="Somos un equipo de guías certificados apasionados por la cultura, historia y patrimonio del Cusco. Cada tour es una experiencia personalizada: no turismo masivo, sino una conexión auténtica con el mundo Inca. Trabajamos con grupos reducidos, atención de primera y puntualidad garantizada." data-en="We are a team of certified guides passionate about Cusco's culture, history and heritage. Each tour is a personalized experience — not mass tourism, but an authentic connection with the Inca world. We work with small groups, first-class attention and guaranteed punctuality.">Somos un equipo de guías certificados apasionados por la cultura, historia y patrimonio del Cusco. Cada tour es una experiencia personalizada: no turismo masivo, sino una conexión auténtica con el mundo Inca. Trabajamos con grupos reducidos, atención de primera y puntualidad garantizada.</p>
+        <div class="about-badges fade-up">
+          <div class="badge"><div class="dot"></div><span data-es="Guías Certificados" data-en="Certified Guides">Guías Certificados</span></div>
+          <div class="badge"><div class="dot"></div><span data-es="Bilingüe ES/EN" data-en="Bilingual ES/EN">Bilingüe ES/EN</span></div>
+          <div class="badge"><div class="dot"></div><span data-es="Turismo Responsable" data-en="Responsible Tourism">Turismo Responsable</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-label fade-up" data-es="Lo que Ofrecemos" data-en="What We Offer">Lo que Ofrecemos</div>
+    <h2 class="section-title fade-up">Nuestros <span class="italic">Servicios</span></h2>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <span class="service-icon">🏛️</span>
+        <h3 data-es="Tour Arqueológico" data-en="Archaeological Tour">Tour Arqueológico</h3>
+        <p data-es="Recorridos guiados por Sacsayhuamán, Qorikancha, Ollantaytambo y más sitios del Valle Sagrado. Contexto histórico profundo en español e inglés." data-en="Guided tours through Sacsayhuamán, Qorikancha, Ollantaytambo and more Sacred Valley sites. Deep historical context in Spanish and English.">Recorridos guiados por Sacsayhuamán, Qorikancha, Ollantaytambo y más sitios del Valle Sagrado. Contexto histórico profundo en español e inglés.</p>
+        <a href="#contact" class="service-link" data-es="Reservar →" data-en="Book Now →">Reservar →</a>
+      </div>
+      <div class="service-card fade-up fade-up-delay-1">
+        <span class="service-icon">🏔️</span>
+        <h3 data-es="Machu Picchu" data-en="Machu Picchu">Machu Picchu</h3>
+        <p data-es="Experiencia completa en la ciudadela Inca más icónica del mundo. Guía experto que narra la historia, arquitectura y astronomía de los Incas." data-en="Complete experience at the world's most iconic Inca citadel. Expert guide narrating the history, architecture and astronomy of the Incas.">Experiencia completa en la ciudadela Inca más icónica del mundo. Guía experto que narra la historia, arquitectura y astronomía de los Incas.</p>
+        <a href="#contact" class="service-link" data-es="Reservar →" data-en="Book Now →">Reservar →</a>
+      </div>
+      <div class="service-card fade-up fade-up-delay-2">
+        <span class="service-icon">🏺</span>
+        <h3 data-es="Tours de Museos" data-en="Museum Tours">Tours de Museos</h3>
+        <p data-es="Guiado especializado en museos de Cusco: Museo Inca, Museo de Arte Precolombino, Casa Concha y otros. Comprendiendo el arte y cultura andina." data-en="Specialized guiding in Cusco's museums: Museo Inca, Museum of Pre-Columbian Art, Casa Concha and others. Understanding Andean art and culture.">Guiado especializado en museos de Cusco: Museo Inca, Museo de Arte Precolombino, Casa Concha y otros. Comprendiendo el arte y cultura andina.</p>
+        <a href="#contact" class="service-link" data-es="Reservar →" data-en="Book Now →">Reservar →</a>
+      </div>
+      <div class="service-card fade-up fade-up-delay-3" style="grid-column: 1 / 3;">
+        <span class="service-icon">📋</span>
+        <h3 data-es="Briefing Turístico" data-en="Tourist Briefing">Briefing Turístico</h3>
+        <p data-es="Sesión informativa previa a tu tour: historia, contexto cultural, recomendaciones sobre vestimenta, altitud y alimentación. Personalizado para tu grupo, para que aproveches al máximo tu experiencia." data-en="Pre-tour informational session: history, cultural context, recommendations on clothing, altitude and food. Personalized for your group, to make the most of your experience.">Sesión informativa previa a tu tour: historia, contexto cultural, recomendaciones sobre vestimenta, altitud y alimentación. Personalizado para tu grupo, para que aproveches al máximo tu experiencia.</p>
+        <a href="#contact" class="service-link" data-es="Más Información →" data-en="Learn More →">Más Información →</a>
+      </div>
+      <div class="service-card fade-up fade-up-delay-4">
+        <span class="service-icon">🌄</span>
+        <h3 data-es="Valle Sagrado" data-en="Sacred Valley">Valle Sagrado</h3>
+        <p data-es="Explorando Pisac, Chinchero, Moray y las Salineras de Maras con historia viva y paisajes extraordinarios." data-en="Exploring Pisac, Chinchero, Moray and the Maras Salt Mines with living history and extraordinary landscapes.">Explorando Pisac, Chinchero, Moray y las Salineras de Maras con historia viva y paisajes extraordinarios.</p>
+        <a href="#contact" class="service-link" data-es="Reservar →" data-en="Book Now →">Reservar →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="container">
+    <div class="section-label fade-up" data-es="¿Por qué Elegirnos?" data-en="Why Choose Us?">¿Por qué Elegirnos?</div>
+    <h2 class="section-title fade-up">La diferencia <span class="italic">Over the Mountains</span></h2>
+    <div class="why-grid">
+      <div class="why-item fade-up">
+        <span class="why-icon">🎓</span>
+        <h4 data-es="Guías Certificados" data-en="Certified Guides">Guías Certificados</h4>
+        <p data-es="Profesionales avalados con amplia experiencia" data-en="Credentialed professionals with extensive experience">Profesionales avalados con amplia experiencia</p>
+      </div>
+      <div class="why-item fade-up fade-up-delay-1">
+        <span class="why-icon">🤝</span>
+        <h4 data-es="Atención Personalizada" data-en="Personal Attention">Atención Personalizada</h4>
+        <p data-es="Adaptamos cada tour a tus intereses y ritmo" data-en="We adapt each tour to your interests and pace">Adaptamos cada tour a tus intereses y ritmo</p>
+      </div>
+      <div class="why-item fade-up fade-up-delay-2">
+        <span class="why-icon">👥</span>
+        <h4 data-es="Grupos Reducidos" data-en="Small Groups">Grupos Reducidos</h4>
+        <p data-es="Máxima calidad de experiencia para todos" data-en="Maximum quality experience for everyone">Máxima calidad de experiencia para todos</p>
+      </div>
+      <div class="why-item fade-up fade-up-delay-3">
+        <span class="why-icon">📚</span>
+        <h4 data-es="Cultura Profunda" data-en="Deep Culture">Cultura Profunda</h4>
+        <p data-es="Historia, arte y cosmovisión andina auténtica" data-en="Authentic Andean history, art and worldview">Historia, arte y cosmovisión andina auténtica</p>
+      </div>
+      <div class="why-item fade-up fade-up-delay-4">
+        <span class="why-icon">⏰</span>
+        <h4 data-es="Puntualidad" data-en="Punctuality">Puntualidad</h4>
+        <p data-es="Respetamos tu tiempo y tu itinerario" data-en="We respect your time and itinerary">Respetamos tu tiempo y tu itinerario</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="gallery-intro">
+      <div class="section-label fade-up" data-es="Galería" data-en="Gallery">Galería</div>
+      <h2 class="section-title fade-up">El <span class="italic">mundo</span> que te espera</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item gi-1">
+        <img src="https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=800&q=80" alt="Machu Picchu" loading="lazy">
+      </div>
+      <div class="gallery-item gi-2">
+        <img src="https://images.unsplash.com/photo-1504204267155-aaad8e81290d?w=600&q=80" alt="Cusco colonial" loading="lazy">
+      </div>
+      <div class="gallery-item gi-3">
+        <img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?w=600&q=80" alt="Inca ruins" loading="lazy">
+      </div>
+      <div class="gallery-item gi-4">
+        <img src="https://images.unsplash.com/photo-1543542218-e0bf7fe50c7b?w=600&q=80" alt="Valle Sagrado" loading="lazy">
+      </div>
+      <div class="gallery-item gi-5">
+        <img src="https://images.unsplash.com/photo-1591595441804-3de3c07fd8ef?w=900&q=80" alt="Qorikancha Cusco" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-label fade-up" data-es="Testimonios" data-en="Reviews">Testimonios</div>
+    <h2 class="section-title fade-up">Lo que dicen <span class="italic">nuestros viajeros</span></h2>
+    <div class="testimonials-grid">
+      <div class="testi-card fade-up">
+        <span class="quote-mark">"</span>
+        <p data-es="Una experiencia que superó todas mis expectativas. El guía conocía cada detalle de Machu Picchu, hizo que la historia cobrara vida. Absolutamente recomendable." data-en="An experience that exceeded all my expectations. The guide knew every detail of Machu Picchu, making history come alive. Absolutely recommendable.">"Una experiencia que superó todas mis expectativas. El guía conocía cada detalle de Machu Picchu, hizo que la historia cobrara vida. Absolutamente recomendable."</p>
+        <div class="testi-footer">
+          <div class="testi-avatar">SM</div>
+          <div>
+            <div class="stars">★★★★★</div>
+            <div class="testi-name">Sarah Mitchell</div>
+            <div class="testi-origin">🇺🇸 Estados Unidos</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up fade-up-delay-1">
+        <span class="quote-mark">"</span>
+        <p data-es="El briefing previo fue extraordinario. Llegamos a Cusco con todo el contexto cultural necesario. El tour arqueológico fue detallado y fascinante. ¡Gracias!" data-en="The prior briefing was extraordinary. We arrived in Cusco with all the cultural context we needed. The archaeological tour was detailed and fascinating. Thank you!">"El briefing previo fue extraordinario. Llegamos a Cusco con todo el contexto cultural necesario. El tour arqueológico fue detallado y fascinante. ¡Gracias!"</p>
+        <div class="testi-footer">
+          <div class="testi-avatar">JR</div>
+          <div>
+            <div class="stars">★★★★★</div>
+            <div class="testi-name">Jean Renaud</div>
+            <div class="testi-origin">🇫🇷 Francia</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up fade-up-delay-2">
+        <span class="quote-mark">"</span>
+        <p data-es="Grupo pequeño, atención personal increíble. No es turismo masivo, es una inmersión cultural real. El guía nos trató como familia. Sin duda volvemos." data-en="Small group, incredible personal attention. Not mass tourism, it's a real cultural immersion. The guide treated us like family. We'll definitely come back.">"Grupo pequeño, atención personal increíble. No es turismo masivo, es una inmersión cultural real. El guía nos trató como familia. Sin duda volvemos."</p>
+        <div class="testi-footer">
+          <div class="testi-avatar">AK</div>
+          <div>
+            <div class="stars">★★★★★</div>
+            <div class="testi-name">Aiko Kobayashi</div>
+            <div class="testi-origin">🇯🇵 Japón</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label fade-up" data-es="Contacto & Reservas" data-en="Contact & Bookings">Contacto & Reservas</div>
+    <h2 class="section-title fade-up">Planifica tu <span class="italic">aventura</span></h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item fade-up">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4 data-es="Ubicación" data-en="Location">Ubicación</h4>
+            <p>Cusco, Perú</p>
+          </div>
+        </div>
+        <div class="contact-item fade-up fade-up-delay-1">
+          <div class="contact-icon">📱</div>
+          <div>
+            <h4>WhatsApp</h4>
+            <a href="https://wa.me/51984711627" target="_blank">+51 984 711 627</a>
+          </div>
+        </div>
+        <div class="contact-item fade-up fade-up-delay-2">
+          <div class="contact-icon">💳</div>
+          <div>
+            <h4 data-es="Métodos de Pago" data-en="Payment Methods">Métodos de Pago</h4>
+            <div class="pay-methods">
+              <span class="pay-pill">💵 Efectivo</span>
+              <span class="pay-pill">💜 Yape</span>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item fade-up fade-up-delay-3">
+          <div class="contact-icon">🌐</div>
+          <div>
+            <h4 data-es="Idiomas" data-en="Languages">Idiomas</h4>
+            <p data-es="Español · English" data-en="Spanish · English">Español · English</p>
+          </div>
+        </div>
+        <div class="map-embed fade-up">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d61312.47834095893!2d-72.02118!3d-13.53195!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x916e8a5ae1d58679%3A0xaecdc2e31fcd8b18!2sCusco%2C%20Peru!5e0!3m2!1sen!2s!4v1"
+            loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+
+      <div class="contact-form fade-up">
+        <div class="form-row">
+          <div class="form-group">
+            <label data-es="Nombre completo" data-en="Full name">Nombre completo</label>
+            <input type="text" placeholder="Tu nombre">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="tu@email.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-es="Fecha del tour" data-en="Tour date">Fecha del tour</label>
+            <input type="date">
+          </div>
+          <div class="form-group">
+            <label data-es="Destino de interés" data-en="Destination of interest">Destino de interés</label>
+            <select>
+              <option data-es="Seleccionar..." data-en="Select...">Seleccionar...</option>
+              <option>Machu Picchu</option>
+              <option>Sacsayhuamán</option>
+              <option>Qorikancha</option>
+              <option>Valle Sagrado</option>
+              <option data-es="Tour de Museos" data-en="Museum Tour">Tour de Museos</option>
+              <option data-es="Ollantaytambo" data-en="Ollantaytambo">Ollantaytambo</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-es="Mensaje" data-en="Message">Mensaje</label>
+          <textarea placeholder="Cuéntanos sobre tu visita..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="submitForm()" data-es="Enviar Solicitud" data-en="Send Request">Enviar Solicitud</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Over the <span>Mountains</span> Tours</div>
+        <p class="footer-desc" data-es="Guías certificados especializados en museos, centros arqueológicos y Machu Picchu. Cusco, Perú. Tu experiencia cultural auténtica." data-en="Certified guides specializing in museums, archaeological sites and Machu Picchu. Cusco, Peru. Your authentic cultural experience.">Guías certificados especializados en museos, centros arqueológicos y Machu Picchu. Cusco, Perú. Tu experiencia cultural auténtica.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+          <a href="https://wa.me/51984711627" class="social-btn" aria-label="WhatsApp">💬</a>
+          <a href="#" class="social-btn" aria-label="Facebook">📘</a>
+        </div>
+      </div>
+      <div>
+        <h5 data-es="Servicios" data-en="Services">Servicios</h5>
+        <ul class="footer-links">
+          <li><a href="#services" data-es="Tour Arqueológico" data-en="Archaeological Tour">Tour Arqueológico</a></li>
+          <li><a href="#services" data-es="Machu Picchu" data-en="Machu Picchu">Machu Picchu</a></li>
+          <li><a href="#services" data-es="Tour de Museos" data-en="Museum Tour">Tour de Museos</a></li>
+          <li><a href="#services" data-es="Valle Sagrado" data-en="Sacred Valley">Valle Sagrado</a></li>
+          <li><a href="#services" data-es="Briefing Turístico" data-en="Tourist Briefing">Briefing Turístico</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-es="Destinos" data-en="Destinations">Destinos</h5>
+        <ul class="footer-links">
+          <li><a href="#gallery">Machu Picchu</a></li>
+          <li><a href="#gallery">Sacsayhuamán</a></li>
+          <li><a href="#gallery">Qorikancha</a></li>
+          <li><a href="#gallery">Ollantaytambo</a></li>
+          <li><a href="#gallery">Pisac · Moray · Maras</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-es="Contacto" data-en="Contact">Contacto</h5>
+        <ul class="footer-links">
+          <li><a href="#">Cusco, Perú</a></li>
+          <li><a href="https://wa.me/51984711627">+51 984 711 627</a></li>
+          <li><a href="#contact" data-es="Hacer una Reserva" data-en="Make a Booking">Hacer una Reserva</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Over the Mountains Tours. Cusco, Perú.</p>
+      <p data-es="Turismo cultural auténtico · Grupos reducidos · Bilingüe" data-en="Authentic cultural tourism · Small groups · Bilingual">Turismo cultural auténtico · Grupos reducidos · Bilingüe</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/51984711627" class="wa-float" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>
+
+<script>
+// Navbar scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Fade-up on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Language toggle
+let currentLang = 'es';
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent === lang.toUpperCase()));
+  document.querySelectorAll('[data-es]').forEach(el => {
+    el.textContent = lang === 'es' ? el.dataset.es : el.dataset.en;
+  });
+  // Update textarea placeholder
+  document.querySelector('textarea').placeholder = lang === 'es' ? 'Cuéntanos sobre tu visita...' : 'Tell us about your visit...';
+}
+
+// Mobile menu
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Form submit
+function submitForm() {
+  const btn = document.querySelector('.btn-submit');
+  btn.textContent = currentLang === 'es' ? '✓ ¡Enviado!' : '✓ Sent!';
+  btn.style.background = '#4CAF50';
+  setTimeout(() => {
+    btn.textContent = currentLang === 'es' ? 'Enviar Solicitud' : 'Send Request';
+    btn.style.background = '';
+  }, 3000);
+}
+</script>
+</body>
+</html>
